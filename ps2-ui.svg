@@ -1,9 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="800" height="260" viewBox="0 0 800 260">
   <defs>
-    <radialGradient id="ps2-void" cx="25%" cy="50%" r="80%">
-      <stop offset="0%" stop-color="#10254c" />
-      <stop offset="50%" stop-color="#0a0e17" />
-      <stop offset="100%" stop-color="#020305" />
+    <radialGradient id="ps2-void" cx="50%" cy="50%" r="65%">
+      <stop offset="0%" stop-color="#1f2f9e" />
+      <stop offset="35%" stop-color="#101a5a" />
+      <stop offset="75%" stop-color="#05081c" />
+      <stop offset="100%" stop-color="#010207" />
+    </radialGradient>
+
+    <radialGradient id="haze" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#5a6bff" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#5a6bff" stop-opacity="0" />
     </radialGradient>
 
     <linearGradient id="graphite-glass" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -18,9 +24,14 @@
       <stop offset="100%" stop-color="#0066ff" stop-opacity="0.6" />
     </linearGradient>
 
-    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
-      <feGaussianBlur stdDeviation="8" result="blur" />
+    <clipPath id="card-clip">
+      <rect width="800" height="260" rx="16" />
+    </clipPath>
+
+    <filter id="orb-glow" x="-200%" y="-200%" width="500%" height="500%">
+      <feGaussianBlur stdDeviation="5" result="blur" />
       <feMerge>
+        <feMergeNode in="blur" />
         <feMergeNode in="blur" />
         <feMergeNode in="SourceGraphic" />
       </feMerge>
@@ -29,40 +40,176 @@
     <style>
       .ui-font { font-family: 'Helvetica Neue', 'Arial', sans-serif; letter-spacing: 2px; }
       .data-font { font-family: 'Segoe UI', 'Verdana', sans-serif; letter-spacing: 1px; }
-      .orb1 { animation: float1 6s ease-in-out infinite alternate; }
-      .orb2 { animation: float2 8s ease-in-out infinite alternate; }
-      @keyframes float1 {
-        0% { transform: translate(0px, 0px) scale(1); opacity: 0.7; }
-        100% { transform: translate(40px, -25px) scale(1.2); opacity: 1; }
-      }
-      @keyframes float2 {
-        0% { transform: translate(0px, 0px) scale(1.1); opacity: 0.5; }
-        100% { transform: translate(-35px, 20px) scale(0.9); opacity: 0.9; }
+      .towers { opacity: 0.42; animation: drift 14s ease-in-out infinite alternate; transform-origin: 400px 130px; }
+      @keyframes drift {
+        0% { transform: scale(1); }
+        100% { transform: scale(1.03); }
       }
     </style>
   </defs>
 
-  <a href="https://github.com/LunarVQ/rukios" target="_blank" rel="noopener noreferrer">
-    <title>Open LunarVQ/rukios on GitHub</title>
+  <a href="https://github.com/LunarVQ/Rukibooru" target="_blank" rel="noopener noreferrer">
+    <title>Open LunarVQ/Rukibooru on GitHub</title>
 
     <rect width="800" height="260" rx="16" fill="url(#ps2-void)" />
 
-    <g filter="url(#glow)">
-      <circle class="orb1" cx="160" cy="120" r="18" fill="#0088ff" opacity="0.5" />
-      <circle class="orb1" cx="160" cy="120" r="6" fill="#e0f7ff" />
-      <circle class="orb2" cx="560" cy="80" r="24" fill="#0055ff" opacity="0.3" />
-      <circle class="orb2" cx="560" cy="80" r="5" fill="#88ccff" />
+    <g clip-path="url(#card-clip)">
+      <ellipse cx="400" cy="130" rx="260" ry="120" fill="url(#haze)" />
+      <g class="towers">
+      <g>
+        <polygon points="604.0,89.0 616.0,89.0 603.0,91.5 591.8,91.5" fill="#9ea5c4" />
+        <polygon points="616.0,89.0 616.0,101.0 603.0,102.7 603.0,91.5" fill="#5c6386" />
+        <polygon points="616.0,101.0 604.0,101.0 591.8,102.7 603.0,102.7" fill="#434a6b" />
+        <polygon points="604.0,101.0 604.0,89.0 591.8,91.5 591.8,102.7" fill="#8a91b3" />
+        <polygon points="604.0,89.0 616.0,89.0 616.0,101.0 604.0,101.0" fill="#c9cee6" />
+      </g>
+      <g>
+        <polygon points="463.0,28.0 477.0,28.0 471.6,35.1 458.6,35.1" fill="#9ea5c4" />
+        <polygon points="477.0,28.0 477.0,42.0 471.6,48.2 471.6,35.1" fill="#5c6386" />
+        <polygon points="477.0,42.0 463.0,42.0 458.6,48.2 471.6,48.2" fill="#434a6b" />
+        <polygon points="463.0,42.0 463.0,28.0 458.6,35.1 458.6,48.2" fill="#8a91b3" />
+        <polygon points="463.0,28.0 477.0,28.0 477.0,42.0 463.0,42.0" fill="#c9cee6" />
+      </g>
+      <g>
+        <polygon points="513.0,215.0 527.0,215.0 518.1,209.1 505.1,209.1" fill="#9ea5c4" />
+        <polygon points="527.0,215.0 527.0,229.0 518.1,222.1 518.1,209.1" fill="#5c6386" />
+        <polygon points="527.0,229.0 513.0,229.0 505.1,222.1 518.1,222.1" fill="#434a6b" />
+        <polygon points="513.0,229.0 513.0,215.0 505.1,209.1 505.1,222.1" fill="#8a91b3" />
+        <polygon points="513.0,215.0 527.0,215.0 527.0,229.0 513.0,229.0" fill="#c9cee6" />
+      </g>
+      <g>
+        <polygon points="242.5,192.5 257.5,192.5 267.5,188.1 253.5,188.1" fill="#9ea5c4" />
+        <polygon points="257.5,192.5 257.5,207.5 267.5,202.1 267.5,188.1" fill="#5c6386" />
+        <polygon points="257.5,207.5 242.5,207.5 253.5,202.1 267.5,202.1" fill="#434a6b" />
+        <polygon points="242.5,207.5 242.5,192.5 253.5,188.1 253.5,202.1" fill="#8a91b3" />
+        <polygon points="242.5,192.5 257.5,192.5 257.5,207.5 242.5,207.5" fill="#c9cee6" />
+      </g>
+      <g>
+        <polygon points="552.0,142.0 568.0,142.0 554.6,141.0 539.8,141.0" fill="#9ea5c4" />
+        <polygon points="568.0,142.0 568.0,158.0 554.6,155.8 554.6,141.0" fill="#5c6386" />
+        <polygon points="568.0,158.0 552.0,158.0 539.8,155.8 554.6,155.8" fill="#434a6b" />
+        <polygon points="552.0,158.0 552.0,142.0 539.8,141.0 539.8,155.8" fill="#8a91b3" />
+        <polygon points="552.0,142.0 568.0,142.0 568.0,158.0 552.0,158.0" fill="#c9cee6" />
+      </g>
+      <g>
+        <polygon points="351.5,219.5 368.5,219.5 371.0,212.3 355.4,212.3" fill="#9ea5c4" />
+        <polygon points="368.5,219.5 368.5,236.5 371.0,228.0 371.0,212.3" fill="#5c6386" />
+        <polygon points="368.5,236.5 351.5,236.5 355.4,228.0 371.0,228.0" fill="#434a6b" />
+        <polygon points="351.5,236.5 351.5,219.5 355.4,212.3 355.4,228.0" fill="#8a91b3" />
+        <polygon points="351.5,219.5 368.5,219.5 368.5,236.5 351.5,236.5" fill="#c9cee6" />
+      </g>
+      <g>
+        <polygon points="291.0,39.0 309.0,39.0 316.3,46.3 299.7,46.3" fill="#9ea5c4" />
+        <polygon points="309.0,39.0 309.0,57.0 316.3,62.8 316.3,46.3" fill="#5c6386" />
+        <polygon points="309.0,57.0 291.0,57.0 299.7,62.8 316.3,62.8" fill="#434a6b" />
+        <polygon points="291.0,57.0 291.0,39.0 299.7,46.3 299.7,62.8" fill="#8a91b3" />
+        <polygon points="291.0,39.0 309.0,39.0 309.0,57.0 291.0,57.0" fill="#c9cee6" />
+      </g>
+      <g>
+        <polygon points="653.0,200.0 697.0,200.0 649.5,188.8 612.5,188.8" fill="#9ea5c4" />
+        <polygon points="697.0,200.0 697.0,244.0 649.5,225.8 649.5,188.8" fill="#5c6386" />
+        <polygon points="697.0,244.0 653.0,244.0 612.5,225.8 649.5,225.8" fill="#434a6b" />
+        <polygon points="653.0,244.0 653.0,200.0 612.5,188.8 612.5,225.8" fill="#8a91b3" />
+        <polygon points="653.0,200.0 697.0,200.0 697.0,244.0 653.0,244.0" fill="#c9cee6" />
+      </g>
+      <g>
+        <polygon points="102.0,137.0 148.0,137.0 188.3,135.9 149.7,135.9" fill="#9ea5c4" />
+        <polygon points="148.0,137.0 148.0,183.0 188.3,174.5 188.3,135.9" fill="#5c6386" />
+        <polygon points="148.0,183.0 102.0,183.0 149.7,174.5 188.3,174.5" fill="#434a6b" />
+        <polygon points="102.0,183.0 102.0,137.0 149.7,135.9 149.7,174.5" fill="#8a91b3" />
+        <polygon points="102.0,137.0 148.0,137.0 148.0,183.0 102.0,183.0" fill="#c9cee6" />
+      </g>
+      <g>
+        <polygon points="666.0,34.0 714.0,34.0 660.6,50.3 620.8,50.3" fill="#9ea5c4" />
+        <polygon points="714.0,34.0 714.0,82.0 660.6,90.2 660.6,50.3" fill="#5c6386" />
+        <polygon points="714.0,82.0 666.0,82.0 620.8,90.2 660.6,90.2" fill="#434a6b" />
+        <polygon points="666.0,82.0 666.0,34.0 620.8,50.3 620.8,90.2" fill="#8a91b3" />
+        <polygon points="666.0,34.0 714.0,34.0 714.0,82.0 666.0,82.0" fill="#c9cee6" />
+      </g>
+      <g>
+        <polygon points="89.0,46.0 141.0,46.0 187.6,61.1 145.0,61.1" fill="#9ea5c4" />
+        <polygon points="141.0,46.0 141.0,98.0 187.6,103.8 187.6,61.1" fill="#5c6386" />
+        <polygon points="141.0,98.0 89.0,98.0 145.0,103.8 187.6,103.8" fill="#434a6b" />
+        <polygon points="89.0,98.0 89.0,46.0 145.0,61.1 145.0,103.8" fill="#8a91b3" />
+        <polygon points="89.0,46.0 141.0,46.0 141.0,98.0 89.0,98.0" fill="#c9cee6" />
+      </g>
+      <g>
+        <polygon points="121.0,211.0 179.0,211.0 223.2,194.8 176.8,194.8" fill="#9ea5c4" />
+        <polygon points="179.0,211.0 179.0,269.0 223.2,241.2 223.2,194.8" fill="#5c6386" />
+        <polygon points="179.0,269.0 121.0,269.0 176.8,241.2 223.2,241.2" fill="#434a6b" />
+        <polygon points="121.0,269.0 121.0,211.0 176.8,194.8 176.8,241.2" fill="#8a91b3" />
+        <polygon points="121.0,211.0 179.0,211.0 179.0,269.0 121.0,269.0" fill="#c9cee6" />
+      </g>
+      <g>
+        <polygon points="743.0,93.0 807.0,93.0 717.5,101.1 667.5,101.1" fill="#9ea5c4" />
+        <polygon points="807.0,93.0 807.0,157.0 717.5,151.1 717.5,101.1" fill="#5c6386" />
+        <polygon points="807.0,157.0 743.0,157.0 667.5,151.1 717.5,151.1" fill="#434a6b" />
+        <polygon points="743.0,157.0 743.0,93.0 667.5,101.1 667.5,151.1" fill="#8a91b3" />
+        <polygon points="743.0,93.0 807.0,93.0 807.0,157.0 743.0,157.0" fill="#c9cee6" />
+      </g>
+      <g>
+        <polygon points="5.0,-5.0 75.0,-5.0 146.5,24.7 91.9,24.7" fill="#9ea5c4" />
+        <polygon points="75.0,-5.0 75.0,65.0 146.5,79.3 146.5,24.7" fill="#5c6386" />
+        <polygon points="75.0,65.0 5.0,65.0 91.9,79.3 146.5,79.3" fill="#434a6b" />
+        <polygon points="5.0,65.0 5.0,-5.0 91.9,24.7 91.9,79.3" fill="#8a91b3" />
+        <polygon points="5.0,-5.0 75.0,-5.0 75.0,65.0 5.0,65.0" fill="#c9cee6" />
+      </g>
+      <g>
+        <polygon points="725.0,-15.0 805.0,-15.0 707.8,19.8 647.0,19.8" fill="#9ea5c4" />
+        <polygon points="805.0,-15.0 805.0,65.0 707.8,80.6 707.8,19.8" fill="#5c6386" />
+        <polygon points="805.0,65.0 725.0,65.0 647.0,80.6 707.8,80.6" fill="#434a6b" />
+        <polygon points="725.0,65.0 725.0,-15.0 647.0,19.8 647.0,80.6" fill="#8a91b3" />
+        <polygon points="725.0,-15.0 805.0,-15.0 805.0,65.0 725.0,65.0" fill="#c9cee6" />
+      </g>
+      <g>
+        <polygon points="-12.0,83.0 72.0,83.0 150.7,94.3 86.9,94.3" fill="#9ea5c4" />
+        <polygon points="72.0,83.0 72.0,167.0 150.7,158.1 150.7,94.3" fill="#5c6386" />
+        <polygon points="72.0,167.0 -12.0,167.0 86.9,158.1 150.7,158.1" fill="#434a6b" />
+        <polygon points="-12.0,167.0 -12.0,83.0 86.9,94.3 86.9,158.1" fill="#8a91b3" />
+        <polygon points="-12.0,83.0 72.0,83.0 72.0,167.0 -12.0,167.0" fill="#c9cee6" />
+      </g>
+      <g>
+        <polygon points="717.0,192.0 803.0,192.0 702.2,176.5 637.8,176.5" fill="#9ea5c4" />
+        <polygon points="803.0,192.0 803.0,278.0 702.2,241.0 702.2,176.5" fill="#5c6386" />
+        <polygon points="803.0,278.0 717.0,278.0 637.8,241.0 702.2,241.0" fill="#434a6b" />
+        <polygon points="717.0,278.0 717.0,192.0 637.8,176.5 637.8,241.0" fill="#8a91b3" />
+        <polygon points="717.0,192.0 803.0,192.0 803.0,278.0 717.0,278.0" fill="#c9cee6" />
+      </g>
+      <g>
+        <polygon points="-1.0,182.0 91.0,182.0 168.2,169.0 99.2,169.0" fill="#9ea5c4" />
+        <polygon points="91.0,182.0 91.0,274.0 168.2,238.0 168.2,169.0" fill="#5c6386" />
+        <polygon points="91.0,274.0 -1.0,274.0 99.2,238.0 168.2,238.0" fill="#434a6b" />
+        <polygon points="-1.0,274.0 -1.0,182.0 99.2,169.0 99.2,238.0" fill="#8a91b3" />
+        <polygon points="-1.0,182.0 91.0,182.0 91.0,274.0 -1.0,274.0" fill="#c9cee6" />
+      </g>
+      </g>
+      <g filter="url(#orb-glow)">
+        <circle r="11" fill="#00d45a" opacity="0.55" />
+        <circle r="5" fill="#d8ffe6" />
+        <animateMotion dur="3s" begin="-0.54s" repeatCount="indefinite" calcMode="spline" keyTimes="0;1" keyPoints="0;1" keySplines="0.55 0.05 0.45 0.95" path="M 400 70 A 135 60 0 0 1 400 190 A 135 60 0 0 1 400 70" />
+      </g>
+      <g filter="url(#orb-glow)">
+        <circle r="11" fill="#1f6bff" opacity="0.55" />
+        <circle r="5" fill="#cfe0ff" />
+        <animateMotion dur="3s" begin="-0.36s" repeatCount="indefinite" calcMode="spline" keyTimes="0;1" keyPoints="0;1" keySplines="0.55 0.05 0.45 0.95" path="M 400 70 A 135 60 0 0 1 400 190 A 135 60 0 0 1 400 70" />
+      </g>
+      <g filter="url(#orb-glow)">
+        <circle r="11" fill="#ff2a3a" opacity="0.55" />
+        <circle r="5" fill="#ffd6da" />
+        <animateMotion dur="3s" begin="-0.18s" repeatCount="indefinite" calcMode="spline" keyTimes="0;1" keyPoints="0;1" keySplines="0.55 0.05 0.45 0.95" path="M 400 70 A 135 60 0 0 1 400 190 A 135 60 0 0 1 400 70" />
+      </g>
+      <g filter="url(#orb-glow)">
+        <circle r="11" fill="#ff4fc3" opacity="0.55" />
+        <circle r="5" fill="#ffe0f4" />
+        <animateMotion dur="3s" begin="0s" repeatCount="indefinite" calcMode="spline" keyTimes="0;1" keyPoints="0;1" keySplines="0.55 0.05 0.45 0.95" path="M 400 70 A 135 60 0 0 1 400 190 A 135 60 0 0 1 400 70" />
+      </g>
     </g>
 
-    <text x="40" y="42" fill="#ffffff" font-size="15" font-weight="bold" class="ui-font">LunarVQ/rukios</text>
-    <text x="760" y="42" fill="#0088ff" font-size="13" text-anchor="end" class="ui-font">LICENSE: MIT</text>
+    <text x="40" y="42" fill="#ffffff" font-size="15" font-weight="bold" class="ui-font">LunarVQ/Rukibooru</text>
 
     <rect x="40" y="62" width="720" height="148" rx="12" fill="url(#graphite-glass)" stroke="url(#chrome-edge)" stroke-width="1.5" />
-    <text x="70" y="108" fill="#ffffff" font-size="28" font-weight="bold" class="ui-font">RUKIOS</text>
-    <text x="70" y="148" fill="#b0c4de" font-size="14" class="data-font">Languages: Assembly, Shell</text>
-    <text x="70" y="176" fill="#b0c4de" font-size="14" class="data-font">the bootloader for now</text>
-
-
+    <text x="70" y="108" fill="#ffffff" font-size="28" font-weight="bold" class="ui-font">RUKIBOORU</text>
+    <text x="70" y="148" fill="#b0c4de" font-size="14" class="data-font">Languages: Go</text>
 
     <rect width="800" height="260" rx="16" fill="transparent" />
   </a>
